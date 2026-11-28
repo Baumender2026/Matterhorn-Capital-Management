@@ -372,7 +372,8 @@ def assemble():
             doc, filled = replace_block(doc, k, v)
             filled_r2 = filled_r2 or filled
     doc, total = r2b.renumber(doc)
-    SOURCE.write_text(doc, encoding="utf-8", newline="\n")
+    if doc != SOURCE.read_text(encoding="utf-8"):                 # keep the file's date when nothing changed (PDF check)
+        SOURCE.write_text(doc, encoding="utf-8", newline="\n")
     print(f"{SOURCE.relative_to(REPO)}: {total} pages; portfolio of {PRICE_DATE}: {len(p)} positions, NAV {usd(nav, 2)} "
           f"(PRTU cash {usd(PRTU_CASH, 2)}); Round 2 performance {'filled' if filled_r2 else 'not filled'}")
     return p, nav
