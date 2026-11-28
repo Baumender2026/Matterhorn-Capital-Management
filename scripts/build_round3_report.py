@@ -7,7 +7,7 @@
                                                       (scripts/check_report.py: stops if a page overflows)
 
 The text of the report is written by hand. Only the blocks between <!-- auto:NAME --> and <!-- /auto:NAME --> are rewritten:
-  r3-holdings, r3-quant, r3-trades   the portfolio description and the trades (pages 11-12), from the list entered in
+  r3-holdings, r3-quant, r3-trades   the portfolio description and the trades (pages 12-13), from the list entered in
                                      Bloomberg PRTU: Round 3 AMC/Macro/Macro TA - copy/r7_portfolio.csv (macro notebook 02 §6),
                                      with the cash entered in PRTU, and the sectors of Round 3 AMC/Quant/Strategy/r3_holdings.csv
   r3-risk                            the ex-ante risk table, read from the output of macro notebook 02 §5
@@ -123,7 +123,7 @@ def name(t):
     return NAMES.get(t) or t
 
 
-def holdings_block(p, nav, frac, macro):
+def holdings_block(p, nav, frac, macro, qpage):
     head = [("Security", "left", "width:31%;"), ("Bloomberg ticker", "left"), ("Ccy", "left"), ("Sleeve", "left"),
             ("Shares", "right"), ("Trade", "right"), ("Price", "right"), ("Weight", "right")]
     rows = []
@@ -132,7 +132,7 @@ def holdings_block(p, nav, frac, macro):
         rows.append(([(esc(name(t)), SANS), (x["Bloomberg"], MONO), ("USD", SANS), (x["sleeve"], SANS), f'{x["shares"]:,.0f}',
                       sign(x["trade"]), num(x["price"]), pct(x["w"])], ""))
     q = p[p["sleeve"] == "Quant"]
-    rows.append(([(f"Quant sleeve: {len(q)} stocks, page 12", SANS), "", ("USD", SANS), ("Quant", SANS), "",
+    rows.append(([(f"Quant sleeve: {len(q)} stocks, page {qpage}", SANS), "", ("USD", SANS), ("Quant", SANS), "",
                   f"{int((q['trade'] > 0).sum())} buys", "", pct(q["w"].sum())], ""))
     rows.append(([(f"Cash, as entered in PRTU ({usd(PRTU_CASH, 2)})", SANS), "", ("USD", SANS), "", "", "", "",
                   pct(PRTU_CASH / nav)], "muted"))
@@ -358,7 +358,9 @@ def replace_block(doc, name_, content, required=True):
 def assemble():
     doc = SOURCE.read_text(encoding="utf-8")
     p, nav, file_cash, frac, macro = load_portfolio()
-    blocks = {"r3-holdings": holdings_block(p, nav, frac, macro), "r3-risk": risk_block(),
+    labels = [re.search(r'data-screen-label="([^"]*)"', x).group(1) for x in r2b.sections(doc)]
+    qpage = next(i for i, lab in enumerate(labels, 1) if "Quant positions" in lab)     # the page of the quant stocks
+    blocks = {"r3-holdings": holdings_block(p, nav, frac, macro, qpage), "r3-risk": risk_block(),
               "r3-quant": quant_block(p, nav), "r3-trades": trades_block(p, file_cash)}
     for k, v in blocks.items():
         doc, _ = replace_block(doc, k, v)
@@ -377,7 +379,7 @@ def assemble():
 
 
 def write_xlsx(p, nav):
-    """The portfolio description as a workbook: the same positions, trades and risk as pages 11-12."""
+    """The portfolio description as a workbook: the same positions, trades and risk as pages 12-13."""
     body, te, w_m, split, (n, a, b) = risk_from_notebook()
     order = ETFS + ROUND2 + sorted(p.index[p["sleeve"] == "Quant"], key=lambda t: (p.loc[t, "sector"], name(t)))
     port = pd.DataFrame([{"Security": name(t), "Bloomberg ticker": p.loc[t, "Bloomberg"], "Currency": "USD",
@@ -404,7 +406,7 @@ def write_xlsx(p, nav):
         "Prices: closes of Friday 27 November 2026 (Bloomberg), the same date for every position. All positions are in USD.",
         f"NAV: USD {nav:,.2f} = positions at the 27 Nov closes + cash USD {PRTU_CASH:,.2f} (as entered in PRTU).",
         f"Ex-ante tracking error against the SAA: {te}% (budget 7%), macro notebook 02 §5, {n} monthly USD returns {a} – {b}.",
-        "Source: Round 3 AMC/Macro/Macro TA - copy/r7_portfolio.csv (macro notebook 02 §6); report pages 11-12 show the same tables.",
+        "Source: Round 3 AMC/Macro/Macro TA - copy/r7_portfolio.csv (macro notebook 02 §6); report pages 12-13 show the same tables.",
         "Built by scripts/build_round3_report.py --xlsx."]})
     XLSX.parent.mkdir(parents=True, exist_ok=True)
     with pd.ExcelWriter(XLSX, engine="openpyxl") as w:

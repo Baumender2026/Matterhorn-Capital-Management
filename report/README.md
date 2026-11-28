@@ -10,7 +10,7 @@ This file is the brief for Claude Code: read it fully before editing a report.
 |---|---|---|---|---|
 | 1 | Strategic asset allocation | 18 Oct 2026 | Delivered | [pdf/Matterhorn_Round1_SAA.pdf](pdf/Matterhorn_Round1_SAA.pdf) |
 | 2 | Equity | 8 Nov 2026 | Delivered | [pdf/Matterhorn_Round2_Equity.pdf](pdf/Matterhorn_Round2_Equity.pdf) |
-| 3 | Quant & macro | 29 Nov 2026, 23:59 | Draft: owners and `[TO FILL · source]` placeholders (see `Round 3 AMC/README.md`) | `round3-strategies.dc.html` → `pdf/Matterhorn_Round3_Strategies.pdf` |
+| 3 | Quant & macro | 29 Nov 2026, 23:59 | Final, ready to send (the team e-mails it) | [pdf/Matterhorn_Round3_Strategies.pdf](pdf/Matterhorn_Round3_Strategies.pdf) |
 
 ## Folder layout
 
@@ -22,7 +22,7 @@ report/
   round1-slides.html              ← Round 1 deck source
   round2-equity.dc.html           ← Round 2 report: text by hand, numbers and stock pages filled by scripts/build_round2_report.py
   round2-slides.html              ← Round 2 deck source (copy of templates/slides.dc.html; numbers copied from the Round 2 report PDF)
-  round3-strategies.dc.html       ← Round 3 report (14 pages): quant + Checkpoint 1, macro + Checkpoint 2, Round 2 performance, portfolio
+  round3-strategies.dc.html       ← Round 3 report (15 pages): text by hand; pages 9–10 and 12–13 filled by scripts/build_round3_report.py (--xlsx: the portfolio workbook; --pdf: the PDF)
   round<N>-<topic>.dc.html        ← one source per round, named by round, all in this folder
   figures/                        ← run outputs the report uses, promoted from runs/ (never edit by hand)
   pdf/                            ← exported deliverables; the website links here

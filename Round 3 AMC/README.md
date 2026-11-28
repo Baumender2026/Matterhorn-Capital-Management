@@ -207,6 +207,14 @@ head -1 "Round 3 AMC/Macro/Macro TA - copy/Data/r3_prices.csv"
 - Enter the new share counts of `r7_portfolio.csv`: the SAA, Round 2, quant and macro trades together, at the 27 Nov closes.
 - CHECK in PORT: every holding equals the file, the cash is right, and the portfolio is still shared with the TA. After this the portfolio cannot change until 27 Dec.
 
+### Part C status (28 Nov, evening)
+- **C1–C4 done.** The report is final: 15 pages, `report/pdf/Matterhorn_Round3_Strategies.pdf`.
+  - Pages 12–13 come from `r7_portfolio.csv` with PRTU's cash (USD 12,638.61); pages 9–10 from `scripts/round2_performance.py` (our own computation: −1.41 % against −2.22 % for the SAA alone, deviation +0.81 point).
+  - 03b now computes the SAA over each trial's own months: T2's SAA Sharpe is 0.64 (was 0.59). Macro 02 §5 and quant 02 §4 texts were corrected; the notebooks were re-run with identical outputs.
+  - An independent review of the PDF against the sources was done; every finding is fixed.
+- **C5:** `report/pdf/Matterhorn_Round3_Code.zip` (runs end to end from a clean unzip) and `report/pdf/Matterhorn_Round3_Portfolio.xlsx`. Luca sends the e-mail to riccardo.croci@usi.ch by Sun 29 Nov, 23:59.
+- **C6:** the website's Round 3 entry (`data/holdings.json`, start 27 Nov) and the report, portfolio and code links.
+
 ### Before sending (Part C, Sunday)
 - Report:
   - `grep -nE '<div data-draft|\[TO FILL' report/round3-strategies.dc.html` must print nothing.
