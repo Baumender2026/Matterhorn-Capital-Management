@@ -1,0 +1,407 @@
+{
+ "about": "Round 2 performance from its start to as_of, against the SAA alone, written by scripts/round2_performance.py with the website's calculations (scripts/update_portfolio.py).",
+ "round": "Round 2",
+ "start_date": "2026-11-06",
+ "as_of": "2026-11-27",
+ "generated_at": "2026-11-28T19:08:00Z",
+ "currency": "USD",
+ "prices": "Yahoo Finance closes, equal to Bloomberg's on 6 and 27 Nov 2026 (checked to USD 0.01); dividends reinvested at the close before the ex-date, as in Bloomberg PRTU",
+ "nav_start": 98212801.35,
+ "nav_end": 96827576.97,
+ "cash": 8707.9,
+ "trading_days": 14,
+ "metrics": {
+  "total_return": -0.01410432,
+  "realised_vol": 0.14110722,
+  "sharpe": -2.03942248,
+  "max_drawdown": -0.05108668,
+  "max_drawdown_from": "2026-11-09",
+  "max_drawdown_to": "2026-11-20",
+  "rf_source": "FRED DGS1MO",
+  "min_days_for_stats": 20
+ },
+ "ex_ante_start": {
+  "vol": 0.08691819,
+  "var_1m_95": 0.04127489,
+  "te": 0.02499956,
+  "vol_saa": 0.0840337,
+  "var_saa": 0.03990513,
+  "window": [
+   "2021-11",
+   "2026-10"
+  ],
+  "source": "Round 2 report (report/figures/round2-portfolio.json)"
+ },
+ "saa": {
+  "weights": {
+   "VTI": 0.1090109,
+   "VEA": 0.10241024,
+   "IEMG": 0.10231023,
+   "BND": 0.13331333,
+   "BNDX": 0.16481648,
+   "TIP": 0.15261526,
+   "GLD": 0.11151115,
+   "BCI": 0.1240124
+  },
+  "nav_end": 96028798.67,
+  "total_return": -0.02223745,
+  "realised_vol": 0.14134926,
+  "sharpe": -3.08921,
+  "max_drawdown": -0.05456901,
+  "max_drawdown_from": "2026-11-09",
+  "max_drawdown_to": "2026-11-20",
+  "return": -0.02223745,
+  "cash_active": 0.0
+ },
+ "active": {
+  "return": 0.00813313,
+  "realised_te": 0.03948743
+ },
+ "positions": [
+  {
+   "ticker": "VTI",
+   "name": "Vanguard Total Stock Market ETF",
+   "asset_class": "Equity",
+   "sleeve": "SAA",
+   "shares_start": 23084.0,
+   "shares_now": 23084.0,
+   "price_start": 361.93,
+   "price_now": 359.4,
+   "value_start": 8354792.12,
+   "value_now": 8296389.6,
+   "weight_start": 0.08506826,
+   "weight_now": 0.08568209,
+   "return": -0.0069903,
+   "contribution": -0.00059465,
+   "saa_weight": 0.1090109,
+   "active_weight": -0.02394264,
+   "active_contribution": 0.00016737
+  },
+  {
+   "ticker": "VEA",
+   "name": "Vanguard FTSE Developed Markets ETF",
+   "asset_class": "Equity",
+   "sleeve": "SAA",
+   "shares_start": 115597.0,
+   "shares_now": 115597.0,
+   "price_start": 67.9,
+   "price_now": 66.86,
+   "value_start": 7849036.3,
+   "value_now": 7728815.42,
+   "weight_start": 0.07991867,
+   "weight_now": 0.07982039,
+   "return": -0.01531664,
+   "contribution": -0.00122409,
+   "saa_weight": 0.10241024,
+   "active_weight": -0.02249157,
+   "active_contribution": 0.0003445
+  },
+  {
+   "ticker": "IEMG",
+   "name": "iShares Core MSCI Emerging Markets ETF",
+   "asset_class": "Equity",
+   "sleeve": "SAA",
+   "shares_start": 108607.0,
+   "shares_now": 108607.0,
+   "price_start": 72.2,
+   "price_now": 70.84,
+   "value_start": 7841425.4,
+   "value_now": 7693719.88,
+   "weight_start": 0.07984117,
+   "weight_now": 0.07945794,
+   "return": -0.01883657,
+   "contribution": -0.00150393,
+   "saa_weight": 0.10231023,
+   "active_weight": -0.02246906,
+   "active_contribution": 0.00042324
+  },
+  {
+   "ticker": "BND",
+   "name": "Vanguard Total Bond Market ETF",
+   "asset_class": "Bonds",
+   "sleeve": "SAA",
+   "shares_start": 142724.0,
+   "shares_now": 142724.0,
+   "price_start": 71.59,
+   "price_now": 71.38,
+   "value_start": 10217611.16,
+   "value_now": 10187639.12,
+   "weight_start": 0.10403543,
+   "weight_now": 0.10521423,
+   "return": -0.00293337,
+   "contribution": -0.00030517,
+   "saa_weight": 0.13331333,
+   "active_weight": -0.0292779,
+   "active_contribution": 8.588e-05
+  },
+  {
+   "ticker": "BNDX",
+   "name": "Vanguard Total International Bond ETF",
+   "asset_class": "Bonds",
+   "sleeve": "SAA",
+   "shares_start": 265436.0,
+   "shares_now": 265436.0,
+   "price_start": 47.59,
+   "price_now": 47.61,
+   "value_start": 12632099.24,
+   "value_now": 12637407.96,
+   "weight_start": 0.12861968,
+   "weight_now": 0.13051455,
+   "return": 0.00042026,
+   "contribution": 5.405e-05,
+   "saa_weight": 0.16481648,
+   "active_weight": -0.0361968,
+   "active_contribution": -1.521e-05
+  },
+  {
+   "ticker": "TIP",
+   "name": "iShares TIPS Bond ETF",
+   "asset_class": "Bonds",
+   "sleeve": "SAA",
+   "shares_start": 110068.0,
+   "shares_now": 110068.0,
+   "price_start": 106.27,
+   "price_now": 105.67,
+   "value_start": 11696926.36,
+   "value_now": 11630885.56,
+   "weight_start": 0.11909778,
+   "weight_now": 0.12011956,
+   "return": -0.005646,
+   "contribution": -0.00067243,
+   "saa_weight": 0.15261526,
+   "active_weight": -0.03351748,
+   "active_contribution": 0.00018924
+  },
+  {
+   "ticker": "GLD",
+   "name": "SPDR Gold Shares",
+   "asset_class": "Real assets",
+   "sleeve": "SAA",
+   "shares_start": 22942.0,
+   "shares_now": 22942.0,
+   "price_start": 372.52,
+   "price_now": 334.4,
+   "value_start": 8546353.84,
+   "value_now": 7671804.8,
+   "weight_start": 0.08701874,
+   "weight_now": 0.07923161,
+   "return": -0.10233008,
+   "contribution": -0.00890463,
+   "saa_weight": 0.11151115,
+   "active_weight": -0.02449242,
+   "active_contribution": 0.00250631
+  },
+  {
+   "ticker": "BCI",
+   "name": "abrdn Bloomberg All Commodity Strategy K-1 Free ETF",
+   "asset_class": "Real assets",
+   "sleeve": "SAA",
+   "shares_start": 385745.0,
+   "shares_now": 385745.0,
+   "price_start": 24.64,
+   "price_now": 23.57,
+   "value_start": 9504756.8,
+   "value_now": 9092009.65,
+   "weight_start": 0.09677717,
+   "weight_now": 0.09389897,
+   "return": -0.04342532,
+   "contribution": -0.00420258,
+   "saa_weight": 0.1240124,
+   "active_weight": -0.02723523,
+   "active_contribution": 0.0011827
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA",
+   "asset_class": "Equity",
+   "sleeve": "Round 2",
+   "shares_start": 9618.0,
+   "shares_now": 9618.0,
+   "price_start": 186.64,
+   "price_now": 150.49,
+   "value_start": 1795103.52,
+   "value_now": 1447412.82,
+   "weight_start": 0.01827769,
+   "weight_now": 0.01494835,
+   "return": -0.19368838,
+   "contribution": -0.00354018,
+   "saa_weight": 0.0,
+   "active_weight": 0.01827769,
+   "active_contribution": -0.00354018
+  },
+  {
+   "ticker": "PEP",
+   "name": "PepsiCo",
+   "asset_class": "Equity",
+   "sleeve": "Round 2",
+   "shares_start": 54063.0,
+   "shares_now": 54063.0,
+   "price_start": 141.34,
+   "price_now": 144.6,
+   "value_start": 7641264.42,
+   "value_now": 7817509.8,
+   "weight_start": 0.07780314,
+   "weight_now": 0.0807364,
+   "return": 0.02306495,
+   "contribution": 0.00179453,
+   "saa_weight": 0.0,
+   "active_weight": 0.07780314,
+   "active_contribution": 0.00179453
+  },
+  {
+   "ticker": "ABBV",
+   "name": "AbbVie",
+   "asset_class": "Equity",
+   "sleeve": "Round 2",
+   "shares_start": 19594.0,
+   "shares_now": 19594.0,
+   "price_start": 291.31,
+   "price_now": 291.88,
+   "value_start": 5707928.14,
+   "value_now": 5719096.72,
+   "weight_start": 0.05811796,
+   "weight_now": 0.05906475,
+   "return": 0.00195668,
+   "contribution": 0.00011372,
+   "saa_weight": 0.0,
+   "active_weight": 0.05811796,
+   "active_contribution": 0.00011372
+  },
+  {
+   "ticker": "DRI",
+   "name": "Darden",
+   "asset_class": "Equity",
+   "sleeve": "Round 2",
+   "shares_start": 28349.0,
+   "shares_now": 28349.0,
+   "price_start": 226.35,
+   "price_now": 243.26,
+   "value_start": 6416796.15,
+   "value_now": 6896177.74,
+   "weight_start": 0.06533564,
+   "weight_now": 0.07122122,
+   "return": 0.07470731,
+   "contribution": 0.00488105,
+   "saa_weight": 0.0,
+   "active_weight": 0.06533564,
+   "active_contribution": 0.00488105
+  }
+ ],
+ "groups": [
+  {
+   "name": "SAA ETFs",
+   "weight_start": 0.7803769,
+   "weight_now": 0.77393934,
+   "saa_weight": 0.99999999,
+   "contribution": -0.01735343,
+   "active_contribution": 0.00488403,
+   "return": -0.02223725
+  },
+  {
+   "name": "Round 2 stocks",
+   "weight_start": 0.21953443,
+   "weight_now": 0.22597072,
+   "saa_weight": 0.0,
+   "contribution": 0.00324912,
+   "active_contribution": 0.00324912,
+   "return": 0.01480003
+  }
+ ],
+ "nav_series": [
+  {
+   "date": "2026-11-06",
+   "nav": 98212801.35,
+   "index": 100.0,
+   "saa_index": 100.0
+  },
+  {
+   "date": "2026-11-09",
+   "nav": 99068874.77,
+   "index": 100.871652,
+   "saa_index": 101.001519
+  },
+  {
+   "date": "2026-11-10",
+   "nav": 98425580.74,
+   "index": 100.216651,
+   "saa_index": 100.188848
+  },
+  {
+   "date": "2026-11-11",
+   "nav": 98804277.71,
+   "index": 100.60224,
+   "saa_index": 100.560711
+  },
+  {
+   "date": "2026-11-12",
+   "nav": 98034260.19,
+   "index": 99.81821,
+   "saa_index": 99.821168
+  },
+  {
+   "date": "2026-11-13",
+   "nav": 98079759.93,
+   "index": 99.864538,
+   "saa_index": 99.652237
+  },
+  {
+   "date": "2026-11-16",
+   "nav": 97312875.33,
+   "index": 99.083698,
+   "saa_index": 98.597281
+  },
+  {
+   "date": "2026-11-17",
+   "nav": 96870968.51,
+   "index": 98.63375,
+   "saa_index": 98.350509
+  },
+  {
+   "date": "2026-11-18",
+   "nav": 96304291.15,
+   "index": 98.05676,
+   "saa_index": 97.579678
+  },
+  {
+   "date": "2026-11-19",
+   "nav": 95260854.74,
+   "index": 96.994336,
+   "saa_index": 96.835584
+  },
+  {
+   "date": "2026-11-20",
+   "nav": 94007775.06,
+   "index": 95.718454,
+   "saa_index": 95.489966
+  },
+  {
+   "date": "2026-11-23",
+   "nav": 95837322.76,
+   "index": 97.581294,
+   "saa_index": 97.105361
+  },
+  {
+   "date": "2026-11-24",
+   "nav": 95979166.47,
+   "index": 97.725719,
+   "saa_index": 96.641791
+  },
+  {
+   "date": "2026-11-25",
+   "nav": 96097057.02,
+   "index": 97.845755,
+   "saa_index": 96.896504
+  },
+  {
+   "date": "2026-11-27",
+   "nav": 96827576.97,
+   "index": 98.589568,
+   "saa_index": 97.776255
+  }
+ ],
+ "checks": {
+  "contributions_add_up": true,
+  "closes_match_bloomberg": true,
+  "site": "matches data/portfolio.json"
+ }
+}

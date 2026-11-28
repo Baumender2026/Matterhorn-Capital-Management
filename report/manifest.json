@@ -54,6 +54,12 @@
    "run": "round2/2026-11-06",
    "sha256": "62b375d5715eb74fd47f89d9336807fb1b609f1ccc2c5fe13bb698f7d6e0e676",
    "promoted": "2026-11-08"
+  },
+  "figures/round3-round2_performance.json": {
+   "source": "runs/round3/2026-11-27/round2_performance.json",
+   "run": "round3/2026-11-27",
+   "sha256": "62ec1628a4390ff4e91ae2536f83e691b8682aa64737ebee017a264a79205ae6",
+   "promoted": "2026-11-28"
   }
  }
 }

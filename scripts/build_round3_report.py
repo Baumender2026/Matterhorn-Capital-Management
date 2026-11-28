@@ -217,8 +217,131 @@ def risk_block():
 
 # ---------------------------------------------------------------- the Round 2 performance (pages 9-10)
 
+def points(x, d=2):
+    return minus(f"{x * 100:+.{d}f}")
+
+
+def spct(x, d=2):
+    """Signed percentage; a value that rounds to zero prints as 0.00%, not as -0.00%."""
+    return pct(0.0 if round(x * 100, d) == 0 else x, d, True)
+
+
+def nav_chart2(perf):
+    """The NAV of the portfolio and of the SAA alone, index 6 November = 100 (the style of the Round 2 report's Figure 1)."""
+    t_, INK, MUTED, LINE_B, REF = r2b.t_, r2b.INK, r2b.MUTED, r2b.LINE_B, r2b.REF
+    W, X0, X1, Y0, Y1 = 600, 40, 520, 10, 184
+    s = perf["nav_series"]
+    vals = [p["index"] for p in s] + [p["saa_index"] for p in s] + [100]
+    lo, hi = min(vals), max(vals)
+    pad = (hi - lo) * 0.12 or 0.5
+    lo, hi = lo - pad, hi + pad
+    step = r2b.nice_step(hi - lo)
+    X = lambda i: X0 + i / max(len(s) - 1, 1) * (X1 - X0)
+    Y = lambda v: Y1 - (v - lo) / (hi - lo) * (Y1 - Y0)
+    body = ""
+    v = (int(lo / step) + 1) * step
+    while v < hi:
+        body += f'<line x1="{X0}" x2="{X1}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{LINE_B}" stroke-width="0.8"></line>'
+        body += t_(32, Y(v) + 3, f"{v:.1f}", "end")
+        v += step
+    for i in sorted({0, len(s) - 1, *range(0, len(s), 5)}):
+        body += t_(X(i), 202, pd.Timestamp(s[i]["date"]).strftime("%d.%m"))
+    for key, colour, width, dash in (("saa_index", REF, 1.4, ' stroke-dasharray="5 4"'), ("index", INK, 2, "")):
+        pts = " ".join(f"{X(i):.1f},{Y(p[key]):.1f}" for i, p in enumerate(s))
+        body += f'<polyline points="{pts}" fill="none" stroke="{colour}" stroke-width="{width}"{dash}></polyline>'
+    a, b = s[-1]["index"], s[-1]["saa_index"]
+    ya, yb = Y(a), Y(b)
+    if abs(ya - yb) < 11:                                         # keep the two end labels apart
+        ya, yb = (ya - 6, yb + 6) if ya < yb else (ya + 6, yb - 6)
+    body += t_(X1 + 6, ya + 3, f"Portfolio {a:.2f}", "start", 10, INK, "Geist")
+    body += t_(X1 + 6, yb + 3, f"SAA alone {b:.2f}", "start", 10, MUTED, "Geist")
+    return f'<svg viewBox="0 0 {W} 210" style="width:100%;height:auto;display:block;overflow:visible;">{body}</svg>'
+
+
 def r2_blocks(perf):
-    raise SystemExit("the Round 2 blocks are not written yet")
+    m, s, a, ea, n = perf["metrics"], perf["saa"], perf["active"], perf["ex_ante_start"], perf["trading_days"]
+    mio = lambda x: f"{x / 1e6:.1f}M"
+    b = {"r2-stats": r2b.stat_row([
+        ("Return", pct(m["total_return"], 2, True), f'USD {mio(perf["nav_start"])} → {mio(perf["nav_end"])}'),
+        ("Realised volatility", pct(m["realised_vol"]), f"{n} daily returns · ex ante {pct(ea['vol'])}"),
+        ("Sharpe ratio", num(m["sharpe"]), f"{n} daily returns · 1-month T-bill"),
+        ("SAA alone", pct(s["total_return"], 2, True), f"same closes · deviation {points(a['return'])} points")])}
+    legend = [("Portfolio", f"display:inline-block;width:14px;height:2px;background:{r2b.INK};"),
+              ("SAA alone", f"display:inline-block;width:14px;height:0;border-top:1.5px dashed {r2b.REF};")]
+    b["r2-figure"] = r2b.figure("NAV, index 6 November = 100", legend, nav_chart2(perf))
+    dates = f"{pd.Timestamp(perf['start_date']):%d.%m.%y}–{pd.Timestamp(perf['as_of']):%d.%m.%y}"
+    head = [("", "left", "width:40%;"), ("Round 2 portfolio", "right"), ("SAA alone", "right"), ("Difference", "right")]
+    dd = lambda x: f"{pd.Timestamp(x['max_drawdown_from']):%d.%m} → {pd.Timestamp(x['max_drawdown_to']):%d.%m}"
+    rows = [([(f"Return, {dates}", SANS), pct(m["total_return"], 2, True), pct(s["total_return"], 2, True),
+              f"{points(a['return'])} points"], ""),
+            ([("Volatility, realised, annualised", SANS), pct(m["realised_vol"]), pct(s["realised_vol"]),
+              f"{points(m['realised_vol'] - s['realised_vol'])} points"], ""),
+            ([("Sharpe ratio", SANS), num(m["sharpe"]), num(s["sharpe"]), minus(f"{m['sharpe'] - s['sharpe']:+.2f}")], ""),
+            ([(f"Maximum drawdown ({dd(m)})", SANS), pct(m["max_drawdown"]), pct(s["max_drawdown"]),
+              f"{points(m['max_drawdown'] - s['max_drawdown'])} points"], ""),
+            ([("Tracking error against the SAA, realised", SANS), pct(a["realised_te"]), DASH, f"ex ante {pct(ea['te'])}"], ""),
+            ([("Ex-ante volatility, 6 November", SANS), pct(ea["vol"]), pct(ea["vol_saa"]),
+              f"{points(ea['vol'] - ea['vol_saa'])} points"], ""),
+            ([("1-month 5% VaR, ex ante, 6 November", SANS), pct(ea["var_1m_95"]), pct(ea["var_saa"]),
+              f"{points(ea['var_1m_95'] - ea['var_saa'])} points"], "")]
+    b["r2-table"] = (title("Performance and risk, against the SAA alone") + table(head, rows, size=11.5, pad=4)
+                     + caption(f"{n} trading days, closes. Volatility, Sharpe ratio and tracking error are annualised from {n} daily "
+                               "returns, fewer than the 20 our website waits for: indicative only. Sharpe ratio on returns in excess of "
+                               "the 1-month T-bill (FRED DGS1MO). SAA alone: the NAV of 6 November at the SAA weights of Round 1, held. "
+                               f"Ex ante: the Round 2 report, 60 monthly returns ({ea['window'][0]} – {ea['window'][1]})."))
+    head = [("Position", "left", "width:24%;"), ("Shares", "right"), ("Price 06.11", "right"), ("Price 27.11", "right"),
+            ("Weight 06.11", "right"), ("SAA weight", "right"), ("Return", "right"), ("Contribution", "right"),
+            ("Against the SAA", "right")]
+    rows = []
+    groups = {g["name"]: g for g in perf["groups"]}
+    for gname, sleeve in (("SAA ETFs", "SAA"), ("Round 2 stocks", "Round 2")):
+        g = groups[gname]
+        rows.append((f"{gname} · {pct(g['weight_start'])} of the NAV (SAA alone {pct(g['saa_weight'], 0)}) · return "
+                     f"{pct(g['return'], 2, True)} · contribution {points(g['contribution'])} · against the SAA "
+                     f"{points(g['active_contribution'])} points", "group"))
+        for p in [x for x in perf["positions"] if x["sleeve"] == sleeve]:
+            rows.append(([(f'<span style="{MONO}font-weight:600;">{p["ticker"]}</span> {esc(name(p["ticker"]))}', SANS),
+                          f'{p["shares_start"]:,.0f}', num(p["price_start"]), num(p["price_now"]), pct(p["weight_start"]),
+                          pct(p["saa_weight"]), spct(p["return"]), spct(p["contribution"]),
+                          spct(p["active_contribution"])], ""))
+    rows.append(([(f"Cash ({usd(perf['cash'], 2)})", SANS), "", "", "", pct(perf["cash"] / perf["nav_start"]), pct(0),
+                  pct(0, 2, True), pct(0, 2, True), pct(0, 2, True)], "muted"))
+    rows.append(([("Portfolio", SANS), "", "", "", pct(1), pct(1), pct(m["total_return"], 2, True), pct(m["total_return"], 2, True),
+                  pct(a["return"], 2, True)], "total"))
+    b["r2-attribution"] = (title("Positions and contribution to the return, 6 to 27 November") + table(head, rows, size=10.5, pad=3.5)
+                           + caption("Return of each position with dividends reinvested (none went ex in the period). Contribution = change "
+                                     "in the value of the position / NAV on 6 November: they add up to the return of the portfolio. Against "
+                                     "the SAA = (weight − SAA weight) × return: they add up to the return of the portfolio minus that of "
+                                     f"the SAA alone, {points(a['return'])} points."))
+    b["r2-contribution"] = r2b.figure("Contribution, by position", [], contribution_chart2(perf))
+    return b
+
+
+def contribution_chart2(perf):
+    """Contribution of each position to the return, horizontal bars from zero; narrow, to sit beside the text."""
+    t_, INK, LINE_B = r2b.t_, r2b.INK, r2b.LINE_B
+    rows = sorted([p for p in perf["positions"] if p["shares_start"]], key=lambda p: p["contribution"], reverse=True)
+    lim = max(abs(p["contribution"]) for p in rows) * 1.45 or 0.001      # room for the value labels
+    W, X0, X1, top, rh = 330, 40, 322, 4, 15.5
+    X = lambda c: X0 + (c + lim) / (2 * lim) * (X1 - X0)
+    H = top + rh * len(rows) + 18
+    step = r2b.nice_step(2 * lim, 4)
+    body = ""
+    v = -int(lim / step) * step
+    while v <= lim + 1e-12:
+        x = X(v)
+        body += (f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{top}" y2="{top + rh * len(rows)}" '
+                 f'stroke="{INK if abs(v) < 1e-12 else LINE_B}" stroke-width="0.8"></line>')
+        body += t_(x, H - 3, minus(f"{v * 100:+.1f}%" if abs(v) > 1e-12 else "0"), size=8.5)
+        v += step
+    for i, p in enumerate(rows):
+        y = top + i * rh + 3
+        x0, x1 = sorted((X(0), X(p["contribution"])))
+        body += t_(X0 - 6, y + 8.5, p["ticker"], "end", 9, INK)
+        body += f'<rect x="{x0:.1f}" y="{y:.1f}" width="{max(x1 - x0, 0.6):.1f}" height="10" fill="{INK}"></rect>'
+        right = p["contribution"] >= 0
+        body += t_((x1 + 4) if right else (x0 - 4), y + 8.5, pct(p["contribution"], 2, True), "start" if right else "end", 8.5)
+    return f'<svg viewBox="0 0 {W} {H:.0f}" style="width:100%;height:auto;display:block;overflow:visible;">{body}</svg>'
 
 
 # ---------------------------------------------------------------- assemble
