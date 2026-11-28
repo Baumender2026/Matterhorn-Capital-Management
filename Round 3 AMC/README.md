@@ -46,7 +46,7 @@ Sentences for the report (macro part):
 >
 > The macro sleeve holds BNDX and BND in their SAA proportion (55 % and 45 %). In the 86 stagflation months their Sharpe ratios cannot be told apart (0.75 and 0.71; difference 0.04, standard error 0.12; correlation 0.95), so we hold both rather than make a choice the data cannot support, and we log it as a fourth trial. Adding Strategy B would bring the equity risk our regime view tells us to avoid.
 >
-> Neither candidate beat its benchmark in the backtest: Strategy A earned a Sharpe ratio of 0.51 against 0.64 for our SAA over the same months (0.25 after the ×0.5 discount), and the TA's own country strategy did not beat its benchmark either (0.37 against 0.46).
+> Neither candidate beat its benchmark in the backtest: Strategy A earned a Sharpe ratio of 0.51 against 0.64 for our SAA over the same months (0.25 after the ×0.5 discount); Strategy B (0.44 against 0.45) did not either, and the TA's own version of the country strategy fell short too (0.37 against 0.46).
 
 ### A2 · The tracking-error split
 
