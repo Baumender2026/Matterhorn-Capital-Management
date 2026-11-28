@@ -213,7 +213,7 @@ head -1 "Round 3 AMC/Macro/Macro TA - copy/Data/r3_prices.csv"
   - 03b now computes the SAA over each trial's own months: T2's SAA Sharpe is 0.64 (was 0.59). Macro 02 §5 and quant 02 §4 texts were corrected; the notebooks were re-run with identical outputs.
   - An independent review of the PDF against the sources was done; every finding is fixed.
 - **C5:** `report/pdf/Matterhorn_Round3_Code.zip` (runs end to end from a clean unzip) and `report/pdf/Matterhorn_Round3_Portfolio.xlsx`. Luca sends the e-mail to riccardo.croci@usi.ch by Sun 29 Nov, 23:59.
-- **C6 done:** the website tracks Round 3 (`data/holdings.json`, start 27 Nov, 41 holdings, PRTU cash) and links the report, the portfolio workbook and the code zip; the deploy is live.
+- **C6 undone (28 Nov, team request):** Round 3 was published on the website (`cc5f973`) and then taken off it. `.github/workflows/static.yml` leaves the Round 3 files out of the deploy; they stay in this repository.
 
 ### Before sending (Part C, Sunday)
 - Report:
