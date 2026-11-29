@@ -72,6 +72,12 @@ jobs:
           ref: main   # includes the data commit pushed by the update job
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      # Same step as in static.yml: the Round 3 files stay in the repository but are not deployed (the positions are).
+      - name: Leave Round 3 out of the site
+        run: |
+          rm -rf "Round 3 AMC" runs/round3 scripts README.md report/README.md report/manifest.json
+          find . -depth -not -path './.git/*' -iregex '.*/[^/]*round[ _-]?3[^/]*' -exec rm -rf {} +
+          if find . -not -path './.git/*' -iregex '.*round[ _-]?3.*' | grep .; then echo "Round 3 files left"; exit 1; fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
