@@ -214,6 +214,7 @@ head -1 "Round 3 AMC/Macro/Macro TA - copy/Data/r3_prices.csv"
   - An independent review of the PDF against the sources was done; every finding is fixed.
 - **C5:** `report/pdf/Matterhorn_Round3_Code.zip` (runs end to end from a clean unzip) and `report/pdf/Matterhorn_Round3_Portfolio.xlsx`. Luca sends the e-mail to riccardo.croci@usi.ch by Sun 29 Nov, 23:59.
 - **C6 undone (28 Nov, team request):** Round 3 was published on the website (`cc5f973`) and then taken off it. `.github/workflows/static.yml` leaves the Round 3 files out of the deploy; they stay in this repository.
+- **C6 redone (29 Nov):** Round 3 is back on the website: the holdings and weights (`data/holdings.json`, rebuilt `data/portfolio.json`), and in the footer the report (`Matterhorn_Round3_Strategies_v2.pdf`, the version with the revised macro pages 7–8), the portfolio (xlsx) and the code (zip), as the guidelines ask. Neither workflow leaves Round 3 files out of the deploy any more.
 
 ### Before sending (Part C, Sunday)
 - Report:

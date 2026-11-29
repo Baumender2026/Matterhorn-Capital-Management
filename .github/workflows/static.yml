@@ -32,14 +32,6 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      # The Round 3 positions are on the website (data/holdings.json, data/portfolio.json, since 29 Nov 2026), but the
-      # Round 3 files (report, slides, portfolio workbook, code, notebooks) are not (team decision, 28 Nov 2026): they stay
-      # in the repository but are not deployed. The same step is in update-portfolio.yml; to publish the files, delete both.
-      - name: Leave Round 3 out of the site
-        run: |
-          rm -rf "Round 3 AMC" runs/round3 scripts README.md report/README.md report/manifest.json
-          find . -depth -not -path './.git/*' -iregex '.*/[^/]*round[ _-]?3[^/]*' -exec rm -rf {} +
-          if find . -not -path './.git/*' -iregex '.*round[ _-]?3.*' | grep .; then echo "Round 3 files left"; exit 1; fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
