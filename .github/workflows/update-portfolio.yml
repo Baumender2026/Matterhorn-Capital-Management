@@ -7,6 +7,11 @@ on:
     - cron: "30 21 * * 1-5"
     # 23:30 UTC backup, in case Yahoo is late or the first run is delayed or dropped
     - cron: "30 23 * * 1-5"
+    # Catch-up runs for the previous weekday's close, Tuesday–Saturday: GitHub dropped both runs above for the
+    # 30 Nov 2026 close. A run with no new close changes nothing and does not deploy; before 16:15 New York time
+    # the script ignores today's intraday bar.
+    - cron: "30 5 * * 2-6"
+    - cron: "30 11 * * 2-6"
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
