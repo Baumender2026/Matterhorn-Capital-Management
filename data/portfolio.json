@@ -1,22 +1,22 @@
 {
  "status": "ok",
  "as_of": "2026-11-30",
- "generated_at": "2026-12-01T08:24:09Z",
+ "generated_at": "2026-12-01T10:07:16Z",
  "currency": "USD",
  "current_round": "Round 3",
  "nav": 96986181.1,
  "metrics": {
   "total_return": -0.030138,
   "realised_vol": 0.109889,
-  "sharpe": -2.659209,
+  "sharpe": -2.659241,
   "max_drawdown": -0.061203,
   "ex_ante_vol": 0.085426,
   "var_1m_95_pct": 0.040566,
-  "var_1m_95_usd": 3934372.82,
+  "var_1m_95_usd": 3934371.94,
   "daily_returns": 30,
   "min_days_for_stats": 20,
-  "rf_1m_latest": 0.0427,
-  "rf_source": "FRED DGS1MO",
+  "rf_1m_latest": 0.0428,
+  "rf_source": "US Treasury daily par yield curve, 1 Mo",
   "risk_model_months": 60,
   "risk_model_window": [
    "2021-11-30",
@@ -102,7 +102,7 @@
    "weight": 0.129282,
    "target_weight": 0.129512,
    "drift_pp": -0.023,
-   "risk_contribution": 0.076886,
+   "risk_contribution": 0.076887,
    "target_risk_contribution": 0.0759
   },
   {
