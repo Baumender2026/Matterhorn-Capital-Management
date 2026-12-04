@@ -1,22 +1,22 @@
 {
  "status": "ok",
  "as_of": "2026-12-03",
- "generated_at": "2026-12-03T22:15:47Z",
+ "generated_at": "2026-12-04T06:16:34Z",
  "currency": "USD",
  "current_round": "Round 3",
- "nav": 97379731.13,
+ "nav": 97383998.99,
  "metrics": {
-  "total_return": -0.026203,
-  "realised_vol": 0.10529,
-  "sharpe": -2.270028,
+  "total_return": -0.02616,
+  "realised_vol": 0.105297,
+  "sharpe": -2.262869,
   "max_drawdown": -0.061203,
-  "ex_ante_vol": 0.087001,
+  "ex_ante_vol": 0.087,
   "var_1m_95_pct": 0.041314,
-  "var_1m_95_usd": 4023152.4,
+  "var_1m_95_usd": 4023300.71,
   "daily_returns": 33,
   "min_days_for_stats": 20,
-  "rf_1m_latest": 0.0417,
-  "rf_source": "data/DGS1MO.csv (cached FRED DGS1MO)",
+  "rf_1m_latest": 0.0429,
+  "rf_source": "US Treasury daily par yield curve, 1 Mo",
   "risk_model_months": 60,
   "risk_model_window": [
    "2021-12-31",
@@ -48,8 +48,8 @@
    "end_date": "2026-12-03",
    "status": "active",
    "start_nav": 96827576.89,
-   "end_nav": 97379731.13,
-   "return": 0.005702
+   "end_nav": 97383998.99,
+   "return": 0.005747
   }
  ],
  "holdings": [
@@ -60,10 +60,10 @@
    "shares": 21143.0,
    "price": 364.87,
    "market_value": 7714446.41,
-   "weight": 0.07922,
+   "weight": 0.079217,
    "target_weight": 0.078479,
-   "drift_pp": 0.0741,
-   "risk_contribution": 0.11942,
+   "drift_pp": 0.0738,
+   "risk_contribution": 0.119416,
    "target_risk_contribution": 0.1199
   },
   {
@@ -73,10 +73,10 @@
    "shares": 106772.0,
    "price": 68.45,
    "market_value": 7308543.4,
-   "weight": 0.075052,
+   "weight": 0.075049,
    "target_weight": 0.073727,
-   "drift_pp": 0.1325,
-   "risk_contribution": 0.127637,
+   "drift_pp": 0.1322,
+   "risk_contribution": 0.127632,
    "target_risk_contribution": 0.1286
   },
   {
@@ -86,10 +86,10 @@
    "shares": 100675.0,
    "price": 73.78,
    "market_value": 7427801.5,
-   "weight": 0.076277,
+   "weight": 0.076273,
    "target_weight": 0.073655,
-   "drift_pp": 0.2622,
-   "risk_contribution": 0.115862,
+   "drift_pp": 0.2618,
+   "risk_contribution": 0.115854,
    "target_risk_contribution": 0.1148
   },
   {
@@ -99,10 +99,10 @@
    "shares": 175684.0,
    "price": 70.64,
    "market_value": 12410317.76,
-   "weight": 0.127443,
+   "weight": 0.127437,
    "target_weight": 0.129512,
-   "drift_pp": -0.2069,
-   "risk_contribution": 0.073121,
+   "drift_pp": -0.2075,
+   "risk_contribution": 0.07312,
    "target_risk_contribution": 0.0759
   },
   {
@@ -112,10 +112,10 @@
    "shares": 325641.0,
    "price": 47.45,
    "market_value": 15451665.45,
-   "weight": 0.158674,
+   "weight": 0.158667,
    "target_weight": 0.160117,
-   "drift_pp": -0.1443,
-   "risk_contribution": 0.070086,
+   "drift_pp": -0.145,
+   "risk_contribution": 0.070084,
    "target_risk_contribution": 0.0723
   },
   {
@@ -125,10 +125,10 @@
    "shares": 100676.0,
    "price": 103.9,
    "market_value": 10460236.4,
-   "weight": 0.107417,
+   "weight": 0.107412,
    "target_weight": 0.109871,
-   "drift_pp": -0.2454,
-   "risk_contribution": 0.063494,
+   "drift_pp": -0.2459,
+   "risk_contribution": 0.063492,
    "target_risk_contribution": 0.0654
   },
   {
@@ -138,10 +138,10 @@
    "shares": 23245.0,
    "price": 342.82,
    "market_value": 7968850.9,
-   "weight": 0.081833,
+   "weight": 0.081829,
    "target_weight": 0.080279,
-   "drift_pp": 0.1554,
-   "risk_contribution": 0.089628,
+   "drift_pp": 0.155,
+   "risk_contribution": 0.089617,
    "target_risk_contribution": 0.0847
   },
   {
@@ -151,10 +151,10 @@
    "shares": 366766.0,
    "price": 23.85,
    "market_value": 8747369.1,
-   "weight": 0.089827,
+   "weight": 0.089823,
    "target_weight": 0.089279,
-   "drift_pp": 0.0548,
-   "risk_contribution": 0.070638,
+   "drift_pp": 0.0544,
+   "risk_contribution": 0.070636,
    "target_risk_contribution": 0.0682
   },
   {
@@ -167,7 +167,7 @@
    "weight": 0.019928,
    "target_weight": 0.02,
    "drift_pp": -0.0072,
-   "risk_contribution": 0.063811,
+   "risk_contribution": 0.063808,
    "target_risk_contribution": 0.057
   },
   {
@@ -177,10 +177,10 @@
    "shares": 13392.0,
    "price": 139.51,
    "market_value": 1868317.92,
-   "weight": 0.019186,
+   "weight": 0.019185,
    "target_weight": 0.02,
-   "drift_pp": -0.0814,
-   "risk_contribution": 0.016917,
+   "drift_pp": -0.0815,
+   "risk_contribution": 0.016915,
    "target_risk_contribution": 0.0196
   },
   {
@@ -190,9 +190,9 @@
    "shares": 6634.0,
    "price": 285.6,
    "market_value": 1894670.4,
-   "weight": 0.019457,
+   "weight": 0.019456,
    "target_weight": 0.02,
-   "drift_pp": -0.0543,
+   "drift_pp": -0.0544,
    "risk_contribution": 0.014799,
    "target_risk_contribution": 0.0157
   },
@@ -206,7 +206,7 @@
    "weight": 0.019943,
    "target_weight": 0.02,
    "drift_pp": -0.0057,
-   "risk_contribution": 0.023721,
+   "risk_contribution": 0.023719,
    "target_risk_contribution": 0.0273
   },
   {
@@ -229,9 +229,9 @@
    "shares": 1190.9098,
    "price": 369.73,
    "market_value": 440315.07,
-   "weight": 0.004522,
+   "weight": 0.004521,
    "target_weight": 0.00431,
-   "drift_pp": 0.0212,
+   "drift_pp": 0.0211,
    "risk_contribution": 0.004066,
    "target_risk_contribution": 0.0043
   },
@@ -245,7 +245,7 @@
    "weight": 0.004312,
    "target_weight": 0.00431,
    "drift_pp": 0.0002,
-   "risk_contribution": 0.005628,
+   "risk_contribution": 0.005629,
    "target_risk_contribution": 0.0058
   },
   {
@@ -255,9 +255,9 @@
    "shares": 740.0,
    "price": 540.4,
    "market_value": 399896.0,
-   "weight": 0.004107,
+   "weight": 0.004106,
    "target_weight": 0.00431,
-   "drift_pp": -0.0203,
+   "drift_pp": -0.0204,
    "risk_contribution": 0.004026,
    "target_risk_contribution": 0.0046
   },
@@ -271,7 +271,7 @@
    "weight": 0.004229,
    "target_weight": 0.00431,
    "drift_pp": -0.0081,
-   "risk_contribution": 0.003785,
+   "risk_contribution": 0.003784,
    "target_risk_contribution": 0.0042
   },
   {
@@ -281,9 +281,9 @@
    "shares": 1897.0,
    "price": 221.18,
    "market_value": 419578.46,
-   "weight": 0.004309,
+   "weight": 0.004308,
    "target_weight": 0.00431,
-   "drift_pp": -0.0001,
+   "drift_pp": -0.0002,
    "risk_contribution": 0.005753,
    "target_risk_contribution": 0.0053
   },
@@ -320,10 +320,10 @@
    "shares": 4804.0,
    "price": 91.39,
    "market_value": 439037.56,
-   "weight": 0.004509,
+   "weight": 0.004508,
    "target_weight": 0.00431,
-   "drift_pp": 0.0199,
-   "risk_contribution": 0.006701,
+   "drift_pp": 0.0198,
+   "risk_contribution": 0.006702,
    "target_risk_contribution": 0.0059
   },
   {
@@ -388,20 +388,20 @@
    "weight": 0.004391,
    "target_weight": 0.00431,
    "drift_pp": 0.0081,
-   "risk_contribution": 0.009581,
+   "risk_contribution": 0.009582,
    "target_risk_contribution": 0.0089
   },
   {
    "ticker": "HRB",
    "name": "H&R Block",
    "asset_class": "Equity",
-   "shares": 8851.0,
+   "shares": 8942.3498,
    "price": 46.72,
-   "market_value": 413518.72,
-   "weight": 0.004246,
+   "market_value": 417786.58,
+   "weight": 0.00429,
    "target_weight": 0.00431,
-   "drift_pp": -0.0064,
-   "risk_contribution": 0.003488,
+   "drift_pp": -0.002,
+   "risk_contribution": 0.003527,
    "target_risk_contribution": 0.0033
   },
   {
@@ -453,7 +453,7 @@
    "weight": 0.004403,
    "target_weight": 0.00431,
    "drift_pp": 0.0093,
-   "risk_contribution": 0.005511,
+   "risk_contribution": 0.00551,
    "target_risk_contribution": 0.0052
   },
   {
@@ -466,7 +466,7 @@
    "weight": 0.004299,
    "target_weight": 0.00431,
    "drift_pp": -0.0011,
-   "risk_contribution": 0.004944,
+   "risk_contribution": 0.004943,
    "target_risk_contribution": 0.0052
   },
   {
@@ -479,7 +479,7 @@
    "weight": 0.004472,
    "target_weight": 0.00431,
    "drift_pp": 0.0162,
-   "risk_contribution": 0.007124,
+   "risk_contribution": 0.007125,
    "target_risk_contribution": 0.0066
   },
   {
@@ -505,7 +505,7 @@
    "weight": 0.004351,
    "target_weight": 0.00431,
    "drift_pp": 0.0041,
-   "risk_contribution": 0.005381,
+   "risk_contribution": 0.005382,
    "target_risk_contribution": 0.0055
   },
   {
@@ -594,15 +594,15 @@
  "asset_classes": [
   {
    "name": "Equity",
-   "weight": 0.434675
+   "weight": 0.434703
   },
   {
    "name": "Bonds",
-   "weight": 0.393534
+   "weight": 0.393516
   },
   {
    "name": "Real assets",
-   "weight": 0.17166
+   "weight": 0.171652
   },
   {
    "name": "Cash",
@@ -823,8 +823,8 @@
   {
    "date": "2026-12-03",
    "round": "Round 3",
-   "nav": 97379731.13,
-   "index": 97.3797
+   "nav": 97383998.99,
+   "index": 97.384
   }
  ]
 }
