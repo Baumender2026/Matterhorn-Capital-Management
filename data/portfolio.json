@@ -1,7 +1,7 @@
 {
  "status": "ok",
  "as_of": "2026-12-08",
- "generated_at": "2026-12-09T07:52:45Z",
+ "generated_at": "2026-12-09T19:18:05Z",
  "currency": "USD",
  "current_round": "Round 3",
  "nav": 96765699.98,
@@ -12,7 +12,7 @@
   "max_drawdown": -0.061203,
   "ex_ante_vol": 0.086166,
   "var_1m_95_pct": 0.040917,
-  "var_1m_95_usd": 3959409.59,
+  "var_1m_95_usd": 3959409.51,
   "daily_returns": 36,
   "min_days_for_stats": 20,
   "rf_1m_latest": 0.0429,
@@ -63,7 +63,7 @@
    "weight": 0.078169,
    "target_weight": 0.078479,
    "drift_pp": -0.031,
-   "risk_contribution": 0.118246,
+   "risk_contribution": 0.118245,
    "target_risk_contribution": 0.1199
   },
   {
@@ -154,7 +154,7 @@
    "weight": 0.088843,
    "target_weight": 0.089279,
    "drift_pp": -0.0436,
-   "risk_contribution": 0.07057,
+   "risk_contribution": 0.070569,
    "target_risk_contribution": 0.0682
   },
   {
