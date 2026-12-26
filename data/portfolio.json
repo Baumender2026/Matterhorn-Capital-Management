@@ -1,7 +1,7 @@
 {
  "status": "ok",
  "as_of": "2026-12-24",
- "generated_at": "2026-12-26T01:30:49Z",
+ "generated_at": "2026-12-26T03:16:53Z",
  "currency": "USD",
  "current_round": "Round 3",
  "nav": 96356326.99,
@@ -12,7 +12,7 @@
   "max_drawdown": -0.061203,
   "ex_ante_vol": 0.086561,
   "var_1m_95_pct": 0.041105,
-  "var_1m_95_usd": 3960772.55,
+  "var_1m_95_usd": 3960771.25,
   "daily_returns": 48,
   "min_days_for_stats": 20,
   "rf_1m_latest": 0.0435,
