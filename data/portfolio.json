@@ -1,7 +1,7 @@
 {
  "status": "ok",
  "as_of": "2026-12-28",
- "generated_at": "2026-12-29T18:58:52Z",
+ "generated_at": "2026-12-30T02:05:04Z",
  "currency": "USD",
  "current_round": "Round 3",
  "nav": 96139859.07,
@@ -12,10 +12,10 @@
   "max_drawdown": -0.061203,
   "ex_ante_vol": 0.086533,
   "var_1m_95_pct": 0.041092,
-  "var_1m_95_usd": 3950586.59,
+  "var_1m_95_usd": 3950585.04,
   "daily_returns": 49,
   "min_days_for_stats": 20,
-  "rf_1m_latest": 0.0436,
+  "rf_1m_latest": 0.0434,
   "rf_source": "US Treasury daily par yield curve, 1 Mo",
   "risk_model_months": 60,
   "risk_model_window": [
